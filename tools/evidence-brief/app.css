@@ -1,4 +1,4 @@
-@import url("../../assets/interior.css?v=20260923-folio");
+@import url("../../assets/interior.css?v=20261124-ux");
 
 /* The tools retain the site's type and color, with a more compact work surface. */
 button,.file-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);font-size:.84rem;line-height:1.5;transition:background .18s,border-color .18s,color .18s}
@@ -189,3 +189,11 @@ input[readonly],textarea[readonly]{border-style:dashed}
 .checkbox{min-height:44px;align-items:center}
 
 .message,.review-summary,#source-form,.claim-choice[aria-pressed=true]{--muted:var(--surface-muted)}
+
+/* Unified Apple tactile press, restrained dialog entry & touch-safe hover */
+button,.file-button,.claim-choice{transition:transform var(--dur-press,90ms) var(--ease-press,cubic-bezier(0.2,0,0,1)),opacity var(--dur-press,90ms) ease,background .18s var(--ease-fluid,ease),border-color .18s var(--ease-fluid,ease),color .18s var(--ease-fluid,ease)}
+button:active:not(:disabled),.file-button:active,.claim-choice:active{transform:scale(0.98);opacity:.92}
+dialog[open]{animation:dialogIn .2s var(--ease-fluid,cubic-bezier(0.22,1,0.36,1)) both}
+@keyframes dialogIn{from{opacity:0;transform:translate3d(0,8px,0) scale(0.98)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@media(hover:none){button:hover,.file-button:hover{background:var(--card);border-color:var(--line)}.primary:hover{background:var(--blue);border-color:var(--blue);color:var(--button-ink)}}
+@media(prefers-reduced-motion:reduce){button:active:not(:disabled),.file-button:active,.claim-choice:active{transform:none;opacity:1}dialog[open]{animation:none}}

@@ -170,6 +170,13 @@ tbody tr:nth-child(even){background:var(--card)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
+/* Fluid press feedback & unified motion language for interior pages */
+:root{--ease-fluid:cubic-bezier(0.22,1,0.36,1);--ease-press:cubic-bezier(0.2,0,0,1);--dur-press:90ms}
+html.theme-transitioning *,html.theme-transitioning *::before,html.theme-transitioning *::after{transition-property:background-color,color,border-color;transition-duration:240ms;transition-timing-function:var(--ease-fluid)}
+.btn,.theme-toggle,.nav a{transition:transform var(--dur-press) var(--ease-press),background .2s var(--ease-fluid),border-color .2s var(--ease-fluid),color .2s var(--ease-fluid),opacity .14s ease}
+.btn:active,.theme-toggle:active,.nav a:active{transform:scale(0.98);opacity:.92}
+@media(prefers-reduced-motion:reduce){.btn:active,.theme-toggle:active,.nav a:active{transform:none;opacity:1}}
+
 /* A self-contained error page; follows system theme without requiring JavaScript. */
 .not-found{max-width:900px;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:80px}
 .not-found .eyebrow{font:.7rem/1.7 var(--mono);letter-spacing:.12em;color:var(--blue);margin-bottom:26px}

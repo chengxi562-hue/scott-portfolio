@@ -137,7 +137,7 @@ window.SITE_TRANSLATIONS = {
     "fPaperLabel": "论文",
     "fPaper": "《保险科技在车险风险控制中的应用研究》获国际期刊 Finance & Economics 录用（独立作者，2026.06）。",
     "fThesisLabel": "毕业论文 · 开题阶段",
-    "fThesis": "个人 AI 助手的信息披露方式如何影响用户使用意愿——以感知信息透明度为中介的情境实验研究，进行中。",
+    "fThesis": "个人 AI 助手的信息披露方式如何影响用户使用意愿——以感知推荐准确性为中介的情境实验研究，进行中。",
     "fHonorsLabel": "荣誉",
     "fHonors": "校级优秀共青团员、校级优秀共青团干部、社会工作与志愿服务奖、第三十三期团校优秀学员。",
     "fGroupWork": "实习",
@@ -159,7 +159,7 @@ window.SITE_TRANSLATIONS = {
     "fData": "Excel 问卷数据处理与统计分析、见数（Credamo）；能设计指标体系与自动化校验规则。",
     "fAiLabel": "AI 辅助工作",
     "fAi": "需求拆解、流程设计与结果复核，重视信息来源和输出边界。",
-    "fAvailability": "正在寻找市场营销 / AI 应用 / 商业分析方向的实习：深圳、广州，可异地。"
+    "fAvailability": "关注市场营销、AI 应用与商业分析，欢迎交流。"
   },
   "en": {
     "t0": "Skip to main content",
@@ -299,7 +299,7 @@ window.SITE_TRANSLATIONS = {
     "fPaperLabel": "Publication",
     "fPaper": "“The Application of InsurTech in Auto-Insurance Risk Control” (translated title; Chinese-language paper) accepted by the journal Finance & Economics — sole author, June 2026.",
     "fThesisLabel": "Graduation thesis · proposal stage",
-    "fThesis": "How the way a personal AI assistant discloses the personal information it uses affects willingness to use it, with perceived transparency as the mediator — a scenario experiment, in progress.",
+    "fThesis": "How the way a personal AI assistant discloses the personal information it uses affects willingness to use it, with perceived recommendation accuracy as the mediator — a scenario experiment, in progress.",
     "fHonorsLabel": "Honours",
     "fHonors": "University-level Outstanding Youth League Member and Outstanding Youth League Cadre; Social Work & Volunteering Award; Outstanding Trainee of the 33rd Youth League School.",
     "fGroupWork": "Internships",
@@ -321,6 +321,6 @@ window.SITE_TRANSLATIONS = {
     "fData": "Excel for survey data and statistics, Credamo; designing metric systems and automated validation rules.",
     "fAiLabel": "Working with AI",
     "fAi": "Breaking down requirements, designing workflows and reviewing outputs, with attention to sources and limits.",
-    "fAvailability": "Looking for internships in marketing, applied AI or business analysis — Shenzhen or Guangzhou, open to relocation."
+    "fAvailability": "Interested in marketing, applied AI and business analysis. Open to exchanging ideas."
   }
 };

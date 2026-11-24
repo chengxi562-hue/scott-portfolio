@@ -5,9 +5,15 @@
   const $ = (selector, context = document) => context.querySelector(selector);
   const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
   const projectIds = new Set(['research', 'knowledge', 'collaboration']);
+  const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = () => !!motionQuery.matches;
+  const FLUID_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  const disclosureState = new WeakMap();
   let language = 'zh';
   let languageReady = false;
   let closeMenu = () => {};
+  let themeTimer = null;
+  let copyTimer = null;
   const text = (zh, en) => language === 'en' ? en : zh;
   function stored(key) { try { return localStorage.getItem(key); } catch (_) { return null; } }
   function save(key, value) { try { localStorage.setItem(key, value); } catch (_) {} }
@@ -34,11 +40,21 @@
     toggle.setAttribute('aria-label', open ? text('关闭主导航', 'Close main navigation') : text('打开主导航', 'Open main navigation'));
   }
   function resetCopy() {
+    if (copyTimer) { clearTimeout(copyTimer); copyTimer = null; }
     const status = $('.copy-status');
     if (status) status.textContent = '';
+    $$('.copy[data-email]').forEach(button => {
+      button.classList.remove('copied');
+      button.style.minWidth = '';
+      if (languageReady && button.dataset.t && window.SITE_TRANSLATIONS?.[language]?.[button.dataset.t]) {
+        button.textContent = window.SITE_TRANSLATIONS[language][button.dataset.t];
+      } else {
+        button.textContent = text('复制邮箱', 'Copy email');
+      }
+    });
     $$('.copy-fallback').forEach(field => field.remove());
   }
-  function applyLanguage(next) {
+  function applyLanguage(next, animate = false) {
     if (!languageReady) return;
     language = next === 'en' ? 'en' : 'zh';
     const dictionary = window.SITE_TRANSLATIONS[language];
@@ -72,6 +88,12 @@
     updateNavigationLabel();
     resetCopy();
     save('site-language', language);
+    if (animate && !reducedMotion()) {
+      const mainEl = $('#main');
+      if (mainEl?.animate) {
+        mainEl.animate([{ opacity: 0.78 }, { opacity: 1 }], { duration: 180, easing: FLUID_EASE });
+      }
+    }
   }
   function setupLanguage() {
     const keys = new Set(['metaTitle', 'metaDescription', 'fImageAlt']);
@@ -84,12 +106,12 @@
     });
     if (!languageReady) return;
     const requested = new URL(location.href).searchParams.get('lang');
-    applyLanguage(requested === 'en' || requested === 'zh' ? requested : stored('site-language'));
+    applyLanguage(requested === 'en' || requested === 'zh' ? requested : stored('site-language'), false);
     rememberLanguage();
     const button = $('.language-toggle');
     if (!button) return;
     button.addEventListener('click', () => {
-      applyLanguage(language === 'en' ? 'zh' : 'en');
+      applyLanguage(language === 'en' ? 'zh' : 'en', true);
       const url = new URL(location.href);
       url.searchParams.set('lang', language);
       rememberLanguage(url);
@@ -99,21 +121,26 @@
   function setupTheme() {
     const preference = matchMedia('(prefers-color-scheme: dark)');
     let choice = stored('site-theme');
-    function apply() {
+    function apply(animate = false) {
+      if (animate && !reducedMotion()) {
+        if (themeTimer) clearTimeout(themeTimer);
+        root.classList.add('theme-transitioning');
+        themeTimer = setTimeout(() => { root.classList.remove('theme-transitioning'); themeTimer = null; }, 260);
+      }
       root.dataset.theme = choice === 'dark' || choice === 'light' ? choice : preference.matches ? 'dark' : 'light';
       updateThemeLabel();
     }
-    apply();
+    apply(false);
     const button = $('.theme-toggle');
     if (button) {
       button.addEventListener('click', () => {
         choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
         save('site-theme', choice);
-        apply();
+        apply(true);
       });
       button.hidden = false;
     }
-    preference.addEventListener?.('change', () => { if (choice !== 'dark' && choice !== 'light') apply(); });
+    preference.addEventListener?.('change', () => { if (choice !== 'dark' && choice !== 'light') apply(true); });
   }
   function setupNavigation() {
     const nav = $('#site-nav');
@@ -121,6 +148,8 @@
     if (!nav || !button) return;
     const mobile = matchMedia('(max-width:820px)');
     const controls = button.closest('.header-controls');
+    let navAnim = null;
+    let navRunId = 0;
     function placeNavigation() {
       if (!controls || controls.parentElement !== nav.parentElement) return;
       // Keep the source order aligned with the visible disclosure on mobile:
@@ -128,40 +157,165 @@
       if (mobile.matches) controls.after(nav);
       else controls.before(nav);
     }
-    function setOpen(open) {
+    function setOpen(open, animate = true) {
+      const shouldShow = !mobile.matches || open;
+      const runId = ++navRunId;
+      const cs = getComputedStyle(nav);
+      const curOpacity = nav.hidden ? 0 : parseFloat(cs.opacity || '1');
+      const curTransform = nav.hidden ? 'translate3d(0, -6px, 0)' : (cs.transform && cs.transform !== 'none' ? cs.transform : 'translate3d(0, 0, 0)');
+      if (navAnim) { navAnim.cancel(); navAnim = null; }
       button.setAttribute('aria-expanded', String(open && mobile.matches));
-      nav.hidden = mobile.matches && !open;
       updateNavigationLabel();
+      if (!mobile.matches || !animate || reducedMotion() || !nav.animate) {
+        nav.style.pointerEvents = '';
+        nav.hidden = !shouldShow;
+        return;
+      }
+      if (open) {
+        nav.hidden = false;
+        nav.style.pointerEvents = '';
+        navAnim = nav.animate(
+          [{ opacity: curOpacity, transform: curTransform }, { opacity: 1, transform: 'translate3d(0, 0, 0)' }],
+          { duration: 200, easing: FLUID_EASE }
+        );
+        navAnim.onfinish = () => { if (navRunId === runId) navAnim = null; };
+      } else if (!nav.hidden) {
+        nav.style.pointerEvents = 'none';
+        navAnim = nav.animate(
+          [{ opacity: curOpacity, transform: curTransform }, { opacity: 0, transform: 'translate3d(0, -4px, 0)' }],
+          { duration: 150, easing: 'ease-out', fill: 'forwards' }
+        );
+        navAnim.onfinish = () => {
+          if (navRunId !== runId) return;
+          nav.hidden = true;
+          nav.style.pointerEvents = '';
+          navAnim?.cancel();
+          navAnim = null;
+        };
+      } else {
+        nav.style.pointerEvents = '';
+        nav.hidden = true;
+      }
     }
-    closeMenu = () => setOpen(false);
-    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+    closeMenu = (animate = true) => setOpen(false, animate);
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true', true));
     nav.addEventListener('click', event => {
       const anchor = event.target.closest('a');
       if (!anchor) return;
       const returnFocus = mobile.matches && anchor.hasAttribute('download') && button.getAttribute('aria-expanded') === 'true';
-      closeMenu();
+      closeMenu(true);
       if (returnFocus) button.focus({ preventScroll: true });
     });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
-        closeMenu();
+        closeMenu(true);
         button.focus();
       }
     });
     document.addEventListener('click', event => {
-      if (button.getAttribute('aria-expanded') === 'true' && !nav.contains(event.target) && !button.contains(event.target)) closeMenu();
+      if (button.getAttribute('aria-expanded') === 'true' && !nav.contains(event.target) && !button.contains(event.target)) closeMenu(true);
     });
     mobile.addEventListener?.('change', () => {
       const previousFocus = document.activeElement;
       const focusWasInMenu = nav.contains(previousFocus);
       placeNavigation();
-      closeMenu();
+      closeMenu(false);
       if (mobile.matches && focusWasInMenu) button.focus();
       else if (focusWasInMenu) previousFocus.focus({ preventScroll: true });
     });
     placeNavigation();
     button.hidden = false;
-    closeMenu();
+    closeMenu(false);
+  }
+  function forceOpenDetails(details) {
+    if (!details || details.tagName !== 'DETAILS') return;
+    const st = disclosureState.get(details);
+    if (st) {
+      st.runId += 1;
+      if (st.anim) { st.anim.cancel(); st.anim = null; }
+      if (st.contentAnim) { st.contentAnim.cancel(); st.contentAnim = null; }
+    }
+    details.classList.remove('is-closing');
+    details.style.height = '';
+    details.style.overflow = '';
+    details.open = true;
+  }
+  function setupDisclosures() {
+    $$('details.experience-notes, details.practice').forEach(details => {
+      const summary = $('summary', details);
+      const panel = $('.experience-content, .practice-body', details);
+      if (!summary || !panel || !details.animate) return;
+      const st = { anim: null, contentAnim: null, runId: 0 };
+      disclosureState.set(details, st);
+
+      summary.addEventListener('click', event => {
+        if (reducedMotion()) {
+          details.classList.remove('is-closing');
+          details.style.height = '';
+          details.style.overflow = '';
+          return;
+        }
+        event.preventDefault();
+        const startH = details.getBoundingClientRect().height;
+        const startOpacity = parseFloat(getComputedStyle(panel).opacity || '1');
+        const myRun = ++st.runId;
+        if (st.anim) { st.anim.cancel(); st.anim = null; }
+        if (st.contentAnim) { st.contentAnim.cancel(); st.contentAnim = null; }
+
+        const expanding = !details.open || details.classList.contains('is-closing');
+        if (expanding) {
+          details.classList.remove('is-closing');
+          details.open = true;
+          details.style.overflow = 'hidden';
+          details.style.height = 'auto';
+          const endH = details.offsetHeight;
+          details.style.height = startH + 'px';
+          const fromOpacity = startH <= summary.offsetHeight + 4 ? 0 : startOpacity;
+          st.anim = details.animate(
+            [{ height: startH + 'px' }, { height: endH + 'px' }],
+            { duration: 280, easing: FLUID_EASE }
+          );
+          st.contentAnim = panel.animate(
+            [{ opacity: fromOpacity, transform: 'translate3d(0, -4px, 0)' }, { opacity: 1, transform: 'translate3d(0, 0, 0)' }],
+            { duration: 240, easing: FLUID_EASE }
+          );
+          st.anim.onfinish = () => {
+            if (st.runId !== myRun) return;
+            details.style.height = '';
+            details.style.overflow = '';
+            st.anim = null;
+            st.contentAnim = null;
+          };
+        } else {
+          const cs = getComputedStyle(details);
+          const endH = summary.offsetHeight
+            + parseFloat(cs.paddingTop || '0')
+            + parseFloat(cs.paddingBottom || '0')
+            + parseFloat(cs.borderTopWidth || '0')
+            + parseFloat(cs.borderBottomWidth || '0');
+          details.classList.add('is-closing');
+          details.style.overflow = 'hidden';
+          details.style.height = startH + 'px';
+          st.anim = details.animate(
+            [{ height: startH + 'px' }, { height: endH + 'px' }],
+            { duration: 240, easing: FLUID_EASE }
+          );
+          st.contentAnim = panel.animate(
+            [{ opacity: startOpacity }, { opacity: 0 }],
+            { duration: 150, easing: 'ease-out', fill: 'forwards' }
+          );
+          st.anim.onfinish = () => {
+            if (st.runId !== myRun) return;
+            details.open = false;
+            details.classList.remove('is-closing');
+            details.style.height = '';
+            details.style.overflow = '';
+            if (st.contentAnim) { st.contentAnim.cancel(); st.contentAnim = null; }
+            st.anim = null;
+          };
+        }
+      });
+    });
   }
   function readRoute(hash = location.hash) {
     let fragment;
@@ -182,14 +336,13 @@
     const route = readRoute(hash);
     if (!route) return null;
     if (route.project && projectIds.has(route.project)) {
-      const details = document.getElementById(route.project);
-      if (details?.tagName === 'DETAILS') details.open = true;
+      forceOpenDetails(document.getElementById(route.project));
     }
     const element = document.getElementById(route.id);
     if (!element) return null;
     let parent = element.parentElement;
     while (parent) {
-      if (parent.tagName === 'DETAILS') parent.open = true;
+      if (parent.tagName === 'DETAILS') forceOpenDetails(parent);
       parent = parent.parentElement;
     }
     return element;
@@ -210,7 +363,7 @@
     if (languageReady) {
       const requested = new URL(location.href).searchParams.get('lang');
       const next = requested === 'zh' || requested === 'en' ? requested : state().siteLanguage;
-      if ((next === 'zh' || next === 'en') && next !== language) applyLanguage(next);
+      if ((next === 'zh' || next === 'en') && next !== language) applyLanguage(next, false);
     }
     if (locationFrame !== null) {
       cancelAnimationFrame(locationFrame);
@@ -233,7 +386,7 @@
       const target = routeTarget(anchor.hash);
       if (!target) return;
       rememberLanguage();
-      closeMenu();
+      closeMenu(true);
       if (isMappedRoute(target, anchor.hash)) {
         if (anchor.hash !== location.hash) {
           const url = new URL(location.href);
@@ -242,7 +395,7 @@
         }
         event.preventDefault();
         focusTarget(target);
-        target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+        target.scrollIntoView({ behavior: reducedMotion() ? 'instant' : 'smooth', block: 'start' });
         return;
       }
       focusTarget(target);
@@ -277,7 +430,21 @@
         resetCopy();
         try {
           await navigator.clipboard.writeText(button.dataset.email);
-          status.textContent = text('邮箱已复制。', 'Email copied.');
+          const w = Math.ceil(button.getBoundingClientRect().width);
+          if (w > 0) button.style.minWidth = w + 'px';
+          button.classList.add('copied');
+          button.textContent = text('已复制', 'Copied');
+          status.textContent = text('邮箱已复制：' + button.dataset.email, 'Email copied: ' + button.dataset.email);
+          copyTimer = setTimeout(() => {
+            button.classList.remove('copied');
+            button.style.minWidth = '';
+            if (languageReady && button.dataset.t && window.SITE_TRANSLATIONS?.[language]?.[button.dataset.t]) {
+              button.textContent = window.SITE_TRANSLATIONS[language][button.dataset.t];
+            } else {
+              button.textContent = text('复制邮箱', 'Copy email');
+            }
+            copyTimer = null;
+          }, 2200);
         } catch (_) {
           status.textContent = text('已选中邮箱，请手动复制。', 'Email selected. Please copy it manually.');
           const field = document.createElement('input');
@@ -309,6 +476,7 @@
     if (button) button.hidden = true;
     closeMenu = () => {};
   });
+  enhance(setupDisclosures);
   enhance(setupRouting);
   enhance(setupCopy);
 })();

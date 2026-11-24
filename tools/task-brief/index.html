@@ -20,8 +20,8 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../../assets/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="../evidence-brief/app.css?v=20260923-folio">
-<link rel="stylesheet" href="app.css?v=20260923-folio">
+<link rel="stylesheet" href="../evidence-brief/app.css?v=20261124-ux">
+<link rel="stylesheet" href="app.css?v=20261124-ux">
 </head>
 <body>
 <a class="skip" href="#workspace">跳到任务表单</a>
@@ -135,7 +135,7 @@
       <p>使用上方任务信息，选择直接执行，或把文字任务拆为计划、初稿与复核。这里展示的是任务设计，不是正在运行的 Agent。</p>
       <div class="field-grid">
         <label>流程方式<select id="workflowStrategy"><option value="direct">直接执行 → 检查产物</option><option value="staged">计划 → 初稿 → 复核（研究 / 写作）</option></select></label>
-        <label>任务包标识<input id="workflowId" value="my-task" maxlength="45" pattern="[A-Za-z0-9][A-Za-z0-9_-]{0,44}" aria-describedby="workflow-id-hint"><small id="workflow-id-hint">用于区分本地任务；修改目标时使用新标识，仅限英文字母、数字、连字符或下划线。</small></label>
+        <label>任务包标识<input id="workflowId" value="my-task" maxlength="45" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,44}" aria-describedby="workflow-id-hint"><small id="workflow-id-hint">用于区分本地任务；修改目标时使用新标识，仅限英文字母、数字、连字符或下划线。</small></label>
       </div>
       <button type="button" id="previewWorkflow">生成协作计划</button>
       <p id="workflowStatus" role="status"></p>
