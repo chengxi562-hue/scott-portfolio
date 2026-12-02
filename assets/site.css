@@ -91,10 +91,8 @@ button{color:inherit}
 #site-nav a{min-width:44px;justify-content:center}
 .header-controls button{font-size:13px}
 .work-preview{margin-top:18px}
-.work-preview-link{display:block;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:border-color .2s,transform .12s ease-out}
-.work-preview-link img{display:block;width:112%;max-width:none;height:auto;margin-left:-6%;object-fit:cover}
-.work-preview-link:hover{border-color:var(--blue)}
-.work-preview-link:focus-visible{outline-offset:5px;border-color:var(--blue)}
+.work-preview-media{display:block;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.work-preview-media img{display:block;width:100%;height:100%;object-fit:cover}
 .work-preview figcaption{margin-top:9px;font-size:11px;line-height:1.6;color:var(--muted)}
 .work-preview+.work-caption{margin-top:17px}
 .opening-figure figcaption{font-size:11px}
@@ -110,9 +108,9 @@ button{color:inherit}
 }
 
 /* apple-taste preview · A1 press feedback · 2026-10-27 */
-.resume-button:active,.quiet-link:active,.email:active,.work-preview-link:active,.work-title-link:active,.masthead nav a:active,summary:active,.copy:active,.theme-toggle:active,.language-toggle:active{transform:scale(0.98);opacity:.92}
-.resume-button,.quiet-link,.email,.work-preview-link,.work-title-link,.masthead nav a,summary,.copy,.theme-toggle,.language-toggle{transition:transform .12s ease-out,opacity .12s ease-out,background .2s,color .2s,border-color .2s}
-@media (prefers-reduced-motion: reduce){.resume-button:active,.quiet-link:active,.email:active,.work-preview-link:active,.work-title-link:active,.masthead nav a:active,summary:active,.copy:active,.theme-toggle:active,.language-toggle:active{transform:none}}
+.resume-button:active,.quiet-link:active,.email:active,.work-title-link:active,.masthead nav a:active,summary:active,.copy:active,.theme-toggle:active,.language-toggle:active{transform:scale(0.98);opacity:.92}
+.resume-button,.quiet-link,.email,.work-title-link,.masthead nav a,summary,.copy,.theme-toggle,.language-toggle{transition:transform .12s ease-out,opacity .12s ease-out,background .2s,color .2s,border-color .2s}
+@media (prefers-reduced-motion: reduce){.resume-button:active,.quiet-link:active,.email:active,.work-title-link:active,.masthead nav a:active,summary:active,.copy:active,.theme-toggle:active,.language-toggle:active{transform:none}}
 
 /* clean pass · 2026-10-27 · less chrome, more air, tighter type */
 .masthead nav .resume-button{background:transparent;border:none;border-radius:0;padding:0;gap:8px;color:inherit}
@@ -123,9 +121,8 @@ button{color:inherit}
 .hello-en{margin-top:14px}
 @media(max-width:760px){.hello-en{margin-top:10px}.work-english{font-size:56px}.task .work-english{font-size:50px}}
 @media(max-width:540px){.hello-en{margin-top:10px}.work-english{font-size:48px}.task .work-english{font-size:44px}.interests{gap:14px 28px}.section-note h2,.work-heading h2,.life-heading h2{font-size:14px;font-weight:500}}
-@media (prefers-reduced-motion: reduce){.resume-button:active,.quiet-link:active,.email:active,.work-preview-link:active,.work-title-link:active,.masthead nav a:active,summary:active,.copy:active,.theme-toggle:active,.language-toggle:active{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){.resume-button:active,.quiet-link:active,.email:active,.work-title-link:active,.masthead nav a:active,summary:active,.copy:active,.theme-toggle:active,.language-toggle:active{transform:none;opacity:1}}
 
-.work-preview-link picture{display:block}
 
 .exp-group{margin:34px 0 0;font-size:11px;letter-spacing:.08em;color:var(--muted)}.exp-group+.timeline{margin-top:14px}.education+.education{margin-top:16px}.timeline+.education,.exp-group+.education{margin-top:14px}.contact-availability{margin-top:12px;max-width:30em;font-size:13px;line-height:1.85;color:var(--muted)}
 
@@ -135,13 +132,37 @@ html.theme-transitioning *,html.theme-transitioning *::before,html.theme-transit
 .experience-notes.is-closing summary>span:last-child,.practice.is-closing .practice-plus{transform:rotate(0deg)}
 .nav-toggle,.footer>a{transition:transform var(--dur-press) var(--ease-press),opacity var(--dur-press) var(--ease-press),color var(--dur-fast) var(--ease-fluid)}
 .nav-toggle:active,.footer>a:active{transform:scale(0.98);opacity:.92}
-.work-preview-link img{transition:transform var(--dur-slow) var(--ease-fluid)}
 .copy.copied{color:var(--blue)}
 .copy-status{transition:opacity var(--dur-fast) var(--ease-fluid)}
 @media(hover:hover) and (pointer:fine){
-  .work-preview-link:hover img{will-change:transform;transform:scale(1.018)}
-  .work-preview-link:hover{border-color:var(--blue)}
 }
 @media(prefers-reduced-motion:reduce){
   .nav-toggle:active,.footer>a:active{transform:none;opacity:1}
+}
+
+/* Folio polish: make each tool's purpose and action scannable before the preview. */
+.work-feature .work-title-link{margin-top:15px}
+.work-feature .work-english{font-size:clamp(43px,5.2vw,69px)}
+.work-feature .work-title-link h3{margin-top:13px}
+.work-feature .work-description{max-width:31em;margin-top:10px}
+.work-feature .quiet-link{font-size:14px;font-weight:600;margin-top:10px;min-height:44px}
+.work-feature .work-preview{margin-top:16px}
+.work-feature .work-caption{margin-top:8px}
+.work-composition .task{padding-top:65px}
+.experience-notes summary{border-block:1px solid var(--line);font-size:14px}
+.experience-notes[open] summary{border-bottom-color:var(--blue)}
+.experience-notes summary:focus-visible,.practice summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:760px){
+  .work-heading p{font-size:12px}
+  .work-composition .task{padding-top:50px}
+  .work-feature .work-preview{margin-top:12px}
+}
+@media(max-width:540px){
+  .work-composition{padding-top:26px}
+  .work-composition .task{padding:33px 0 0;margin-top:34px;border-top:1px solid var(--line)}
+  .work-feature .work-english{font-size:clamp(43px,11.6vw,57px)}
+  .work-feature .work-title-link h3{margin-top:11px}
+  .work-heading p{font-size:12px}
+  .work-feature .work-preview{margin-top:8px}
+  .work-feature .work-caption{margin-top:8px}
 }
