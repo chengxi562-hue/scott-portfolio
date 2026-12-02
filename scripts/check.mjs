@@ -4,15 +4,17 @@
 import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, dirname, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const tracked = execFileSync("git", ["ls-files"], { cwd: ROOT, encoding: "utf8" }).trim().split("\n");
 const html = tracked.filter((f) => f.endsWith(".html"));
 const fails = [], notes = [];
 const fail = (m) => fails.push(m);
 
 const BUDGET_KB = { image: 600, font: 220, script: 40, style: 40 };
+const PUBLICATION_DOI = "https://doi.org/10.61173/9yytmy54";
 const ALLOWED_EXTERNAL = /^(https:\/\/(yichengxi\.cn|github\.com|www\.linkedin\.com)\/|mailto:)/;
 
 for (const file of html) {
@@ -22,7 +24,7 @@ for (const file of html) {
   for (const s of src.matchAll(/\ssrcset="([^"]+)"/g)) refs.push(...s[1].split(",").map((x) => x.trim().split(/\s+/)[0]));
   for (const ref of refs) {
     if (ref.startsWith("#") || ref.startsWith("data:")) continue;
-    if (/^[a-z]+:/i.test(ref)) { if (!ALLOWED_EXTERNAL.test(ref)) fail(`${file}: external link not allowlisted: ${ref}`); continue; }
+    if (/^[a-z]+:/i.test(ref)) { if (ref !== PUBLICATION_DOI && !ALLOWED_EXTERNAL.test(ref)) fail(`${file}: external link not allowlisted: ${ref}`); continue; }
     let path = ref.split(/[?#]/)[0];
     path = path.startsWith("/") ? path.slice(1) : normalize(join(dirname(file), path));
     path = path.replace(/^\.\/?/, "");
