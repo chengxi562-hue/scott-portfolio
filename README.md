@@ -4,7 +4,7 @@
 
 [个人网站](https://yichengxi.cn/) · [LinkedIn](https://www.linkedin.com/in/chengxi-yi-452460428/) · [反馈问题](https://github.com/chengxi562-hue/scott-portfolio/issues)
 
-我在西南财经大学与法国 Audencia 商学院的联合培养项目学习市场营销（金融服务与营销），预计 2027 年 6 月毕业，关注市场营销、AI 应用与商业分析。我负责问题定义、流程设计与结果核对，AI 编程工具协助实现。
+我在西南财经大学与法国 Audencia 商学院的联合培养项目学习市场营销（金融服务与营销），预计 2027 年 6 月毕业，目前在深圳金信基金实习，关注市场营销、AI 应用与商业分析。我负责问题定义、流程设计与结果核对，AI 编程工具协助实现。
 
 ## 可以用来做什么
 
