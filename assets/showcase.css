@@ -185,3 +185,7 @@ body::before{opacity:.018}
   [data-theme=dark] .viz-kpi:hover{border-color:rgba(156,186,255,.28)}
 }
 @media(prefers-reduced-motion:reduce){.viz-kpi:hover{transform:none!important}}
+
+/* R28: Final Championship Polish — Pipeline Fit-Content & Research Baseline Alignment */
+.sys-pipe{width:fit-content;max-width:100%}
+.pub-meta-foot{margin-top:4px;cursor:default;pointer-events:none;opacity:.82}

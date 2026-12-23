@@ -1,4 +1,4 @@
-@import url("../../assets/interior.css?v=20261124-ux");
+@import url("../../assets/interior.css?v=20261223-r28");
 
 /* The tools retain the site's type and color, with a more compact work surface. */
 button,.file-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);font-size:.84rem;line-height:1.5;transition:background .18s,border-color .18s,color .18s}
