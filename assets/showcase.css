@@ -120,3 +120,9 @@ main,.masthead,.footer{position:relative;z-index:1}
 .life-top>span{font:italic 22px/1.3 var(--serif);color:var(--blue);letter-spacing:-.02em}
 .life-ico{width:20px;height:20px;fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.62;transition:opacity var(--dur-fast) var(--ease-fluid),transform var(--dur-fast) var(--ease-fluid)}
 @media(hover:hover){.interests li:hover .life-ico{opacity:1;transform:scale(1.08)}}
+
+/* R19: Contact Signature Card Ambient Radial Wash & Live Status Pill */
+.contact-card{position:relative;overflow:hidden;background:radial-gradient(520px 260px at 0% 0%,rgba(40,78,154,.06),transparent 70%),radial-gradient(420px 220px at 100% 100%,rgba(232,188,152,.11),transparent 72%),var(--card)}
+[data-theme=dark] .contact-card{background:radial-gradient(520px 260px at 0% 0%,rgba(156,186,255,.09),transparent 70%),radial-gradient(420px 220px at 100% 100%,rgba(234,184,146,.06),transparent 72%),var(--card)}
+.contact-status{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;margin-bottom:14px;border-radius:999px;background:var(--wash);border:1px solid var(--line);font-size:11px;color:var(--muted)}
+.contact-status i{width:7px;height:7px;border-radius:50%;background:#34a853;box-shadow:0 0 0 3px rgba(52,168,83,.22)}
