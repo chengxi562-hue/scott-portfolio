@@ -172,3 +172,16 @@ body::before{opacity:.018}
 .life{padding:44px 0 64px}
 .contact{padding-block:12px 76px}
 @media(max-width:760px){.selected-work{padding-bottom:68px}.more-practice,.research-spotlight{padding-bottom:56px}.life{padding:32px 0 48px}}
+
+/* R27: Tactile Micro-Interactions — Studio Cockpit Hover Glow & KPI/Tab Polish */
+.work-feature{position:relative;transition:transform var(--dur-med) var(--ease-fluid),border-color var(--dur-fast) var(--ease-fluid),box-shadow var(--dur-med) var(--ease-fluid)}
+@media(hover:hover){
+  .work-feature:hover{border-color:rgba(40,78,154,.36);box-shadow:0 16px 40px rgba(40,78,154,.08),0 2px 6px rgba(24,32,48,.04),inset 0 1px 0 rgba(255,255,255,.88)}
+  [data-theme=dark] .work-feature:hover{border-color:rgba(156,186,255,.32);box-shadow:0 20px 44px rgba(0,0,0,.46),0 0 0 1px rgba(156,186,255,.12),inset 0 1px 0 rgba(255,255,255,.18)}
+  .viz-tabs button:not([aria-selected=true]):hover{color:var(--ink);background:rgba(40,78,154,.06)}
+  [data-theme=dark] .viz-tabs button:not([aria-selected=true]):hover{color:#fff;background:rgba(255,255,255,.06)}
+  .viz-kpi{transition:transform var(--dur-fast) var(--ease-fluid),border-color var(--dur-fast) var(--ease-fluid)}
+  .viz-kpi:hover{transform:translateY(-1px);border-color:rgba(40,78,154,.32)}
+  [data-theme=dark] .viz-kpi:hover{border-color:rgba(156,186,255,.28)}
+}
+@media(prefers-reduced-motion:reduce){.viz-kpi:hover{transform:none!important}}
