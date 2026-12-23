@@ -70,7 +70,7 @@ window.SITE_TRANSLATIONS = {
     "fProof2Desc": "车险风控论文发表于 Finance & Economics；毕业论文推进 AI 推荐三组对照实验。",
     "fProof3Label": "金融与商业",
     "fProof3Value": "4 段实习 · 441 份台账",
-    "fProof3Desc": "覆盖公募基金、城商行、引导基金与友邦香港 IBEP（前 20%）。",
+    "fProof3Desc": "覆盖公募基金、城商行、引导基金与友邦香港 IBEP 前 20%。",
     "fProof4Label": "系统交付",
     "fProof4Value": "1,043 项回归 · 2 款开源",
     "fProof4Desc": "构建 QuantOS 跨市场投研中台、同舟多 Agent 引擎与 ViralCut-OS 自动化管线。",

@@ -499,22 +499,45 @@
     if (reducedMotion() || !('IntersectionObserver' in window)) return;
     const targets = $$('.proof-card, .work-feature, .practice, .interests li, .contact-card');
     if (!targets.length) return;
-    const vh = window.innerHeight || 900;
+    const pending = new Set();
+    const reveal = (el) => {
+      el.classList.add('is-visible');
+      pending.delete(el);
+      io.unobserve(el);
+    };
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) reveal(entry.target);
       });
-    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.06 });
+    }, { rootMargin: '120px 0px 120px 0px', threshold: 0.01 });
+    const revealInView = () => {
+      if (!pending.size) return;
+      const vh = window.innerHeight || 900;
+      const atBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 80;
+      pending.forEach((el) => {
+        if (atBottom || el.getBoundingClientRect().top <= vh + 100) reveal(el);
+      });
+    };
+    const vh = window.innerHeight || 900;
     targets.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top > vh * 0.96) {
+      if (el.getBoundingClientRect().top > vh * 0.96) {
         el.classList.add('reveal-ready');
+        pending.add(el);
         io.observe(el);
       }
     });
+    let revealTick = false;
+    const scheduleReveal = () => {
+      if (revealTick || !pending.size) return;
+      revealTick = true;
+      requestAnimationFrame(() => {
+        revealTick = false;
+        revealInView();
+      });
+    };
+    addEventListener('scroll', scheduleReveal, { passive: true });
+    addEventListener('resize', scheduleReveal, { passive: true });
+    addEventListener('hashchange', revealInView, { passive: true });
   }
   enhance(setupScrollMasthead);
   enhance(setupReveal);
