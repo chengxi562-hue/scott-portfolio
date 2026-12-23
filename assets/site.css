@@ -285,6 +285,14 @@ html.theme-transitioning *,html.theme-transitioning *::before,html.theme-transit
 .viz-pipe i{font-style:normal;color:var(--blue);opacity:.72}
 .viz-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:2px;font-size:11px;color:var(--muted)}
 .viz-foot em{font-style:normal;color:var(--blue);font-weight:500;white-space:nowrap}
+.viz-svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--card);border:1px solid var(--line);padding:6px 4px}
+[data-theme=dark] .viz-svg{background:rgba(255,255,255,.025)}
+.svg-lbl{font:10px var(--sans);fill:var(--muted)}
+.svg-nt{font:500 11px var(--sans);fill:var(--ink)}
+.svg-acc{fill:var(--blue);font-weight:600}
+.svg-node{fill:var(--wash);stroke:var(--line);stroke-width:1}
+.svg-gate{fill:rgba(40,78,154,.10);stroke:var(--blue);stroke-width:1.2}
+[data-theme=dark] .svg-gate{fill:rgba(156,186,255,.12)}
 @media(max-width:540px){
   .viz-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
   .viz-kpi{padding:10px 8px}
