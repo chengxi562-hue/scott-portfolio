@@ -133,3 +133,8 @@ main,.masthead,.footer{position:relative;z-index:1}
 [data-theme=dark] .studio-viz{border-color:rgba(156,186,255,.16)}
 [data-theme=dark] .viz-kpi{border-color:rgba(255,255,255,.09)}
 [data-theme=dark] .preview-chrome{background:rgba(255,255,255,.04);border-color:rgba(156,186,255,.16)}
+
+/* R21: Light Mode Archival Paper Mastery — Warm Umber Shadows & Surface Crispness */
+[data-theme=light]{--card:#fffbf3;--line:#d9d2c5}
+[data-theme=light] .work-feature,[data-theme=light] .contact-card{box-shadow:0 8px 28px rgba(58,44,24,.055),0 1px 2px rgba(58,44,24,.04),inset 0 1px 0 rgba(255,255,255,.85)}
+[data-theme=light] .proof-card,[data-theme=light] .pub-card,[data-theme=light] .practice,[data-theme=light] .interests li{box-shadow:0 4px 16px rgba(58,44,24,.04),inset 0 1px 0 rgba(255,255,255,.82)}
