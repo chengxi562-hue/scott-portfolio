@@ -138,3 +138,17 @@ main,.masthead,.footer{position:relative;z-index:1}
 [data-theme=light]{--card:#fffbf3;--line:#d9d2c5}
 [data-theme=light] .work-feature,[data-theme=light] .contact-card{box-shadow:0 8px 28px rgba(58,44,24,.055),0 1px 2px rgba(58,44,24,.04),inset 0 1px 0 rgba(255,255,255,.85)}
 [data-theme=light] .proof-card,[data-theme=light] .pub-card,[data-theme=light] .practice,[data-theme=light] .interests li{box-shadow:0 4px 16px rgba(58,44,24,.04),inset 0 1px 0 rgba(255,255,255,.82)}
+
+/* R22: Mobile & Tablet Touch Ergonomics & Responsive Craft Pass */
+@media(max-width:760px){
+  .research-spotlight{padding-bottom:64px}
+  .pub-card{padding:22px 20px 18px;border-radius:18px}
+  .studio-viz{padding:14px}
+}
+@media(max-width:540px){
+  .viz-tabs{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .viz-tabs button{min-height:34px;padding:6px 4px;font-size:11px;text-align:center}
+  .viz-grid4{grid-template-columns:1fr}
+  .sys-pipe{gap:6px;padding:10px;font-size:11px}
+  .contact-status{font-size:10.5px;padding:4px 10px}
+}
