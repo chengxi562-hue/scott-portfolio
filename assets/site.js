@@ -497,7 +497,7 @@
   enhance(setupCopy);
   function setupReveal() {
     if (reducedMotion() || !('IntersectionObserver' in window)) return;
-    const targets = $$('.proof-card, .work-feature, .practice, .interests li, .contact-card');
+    const targets = $$('.proof-card, .work-feature, .practice, .pub-card, .interests li, .contact-card');
     if (!targets.length) return;
     const pending = new Set();
     const reveal = (el) => {
