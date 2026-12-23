@@ -266,12 +266,12 @@ html.theme-transitioning *,html.theme-transitioning *::before,html.theme-transit
 .reveal-ready.is-visible{opacity:1;transform:translate3d(0,0,0)}
 @media(prefers-reduced-motion:reduce){.reveal-ready{opacity:1;transform:none;transition:none}}
 
-/* R5: Flagship System Studio Telemetry Panels & Secondary Prototype Links */
+/* R5-R7 */
 .work-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:14px}
 .work-actions .quiet-link{margin-top:0}
 .proto-link{display:inline-flex;align-items:center;gap:5px;min-height:40px;font-size:12.5px;color:var(--muted);text-decoration:none;transition:color var(--dur-fast) var(--ease-fluid)}
 .proto-link:hover{color:var(--blue)}
-.chrome-badge{margin-left:auto;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:600;letter-spacing:.06em;color:var(--blue);background:rgba(40,78,154,.10);border:1px solid rgba(40,78,154,.20)}
+.chrome-badge{margin-left:auto;flex-shrink:0;white-space:nowrap;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:600;letter-spacing:.06em;color:var(--blue);background:rgba(40,78,154,.10);border:1px solid rgba(40,78,154,.20)}
 [data-theme=dark] .chrome-badge{background:rgba(156,186,255,.14);border-color:rgba(156,186,255,.26)}
 .studio-viz{display:flex;flex-direction:column;gap:14px;padding:18px;border:1px solid var(--line);border-radius:0 0 14px 14px;background:linear-gradient(160deg,rgba(40,78,154,.04),rgba(232,188,152,.06) 100%),var(--paper);box-shadow:0 8px 22px rgba(24,32,48,.06)}
 [data-theme=dark] .studio-viz{background:linear-gradient(160deg,rgba(156,186,255,.07),rgba(234,184,146,.04) 100%),#121826;box-shadow:0 12px 26px rgba(0,0,0,.40)}
