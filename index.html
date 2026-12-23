@@ -30,10 +30,10 @@
 <script>try{var s=localStorage.getItem('site-theme');if(s!=='light'&&s!=='dark'){s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=s;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=s==='dark'?'#171d28':'#f7f1e6'}catch(e){document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}</script>
 <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ChengxiEditorial-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20261223-r4">
-<link rel="stylesheet" href="assets/hero-b.css?v=20261223-r4">
-<script defer src="assets/languages.js?v=20261223-r4"></script>
-<script defer src="assets/site.js?v=20261223-r4"></script>
+<link rel="stylesheet" href="assets/site.css?v=20261223-r5">
+<link rel="stylesheet" href="assets/hero-b.css?v=20261223-r5">
+<script defer src="assets/languages.js?v=20261223-r5"></script>
+<script defer src="assets/site.js?v=20261223-r5"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"弋承熙","alternateName":"Yi Chengxi","url":"https://yichengxi.cn/","image":"https://yichengxi.cn/assets/curiosity-window.png","description":"金融与 AI 交叉领域的构建者。西南财经大学 × Audencia 联合培养，香港中文大学（深圳）AI Marketing 硕士已录取，专注 AI 决策工具、跨市场投研系统与多智能体工作流。","alumniOf":[{"@type":"CollegeOrUniversity","name":"西南财经大学","alternateName":"Southwestern University of Finance and Economics"},{"@type":"CollegeOrUniversity","name":"Audencia Business School"}],"knowsAbout":["市场营销","金融服务","AI 应用","商业分析","跨市场投研系统","多智能体工作流"],"knowsLanguage":["zh-CN","en"],"sameAs":["https://github.com/chengxi562-hue","https://www.linkedin.com/in/chengxi-yi-452460428/"]}}</script>
 </head>
 <body id="top">
@@ -105,37 +105,43 @@
   </section>
 
   <section class="selected-work reading-shell" id="work" aria-labelledby="work-title"><span class="anchor-alias" id="tools" aria-hidden="true"></span><span class="anchor-alias" id="tool-start" aria-hidden="true"></span>
-    <div class="work-heading"><h2 id="work-title" data-t="fWorkTitle">精选作品</h2><p data-t="fWorkNote">独立设计与构建的开源 AI 决策与协作工具，
-无需登录与 API Key，浏览器开箱即用。</p></div>
+    <div class="work-heading"><h2 id="work-title" data-t="fWorkTitle">核心系统</h2><p data-t="fWorkNote">独立架构并持续演进的个人核心基础设施——
+聚焦跨市场投研风控与多智能体确定性交付。</p></div>
     <div class="work-composition">
       <article class="work-feature evidence">
-        <p class="work-kicker"><span lang="en">01</span><span data-t="fEvidenceCategory">研究与判断</span></p>
-        <div class="work-title-link"><span class="work-english" lang="en" aria-hidden="true">Evidence<br><i>Brief.</i></span><h3 data-t="fEvidenceTitle">循据 · 证据链工作台</h3></div>
-        <p class="work-description" data-t="fEvidenceDescription">AI 时代的研究证据链与交叉核验工作台。将核心论断、原始出处与反证结构化沉淀，让每一次关键判断都有据可溯。</p>
-        <ul class="work-pills" aria-hidden="true"><li data-t="fEvidencePill1">纯浏览器离线</li><li data-t="fEvidencePill2">反证与待核验追踪</li><li data-t="fEvidencePill3">Markdown 导出</li></ul>
-        <a class="quiet-link" href="tools/evidence-brief/"><span data-t="fEvidenceOpen">打开循据</span><span aria-hidden="true">↗</span></a>
-        <figure class="work-preview"><div class="preview-chrome" aria-hidden="true"><span></span><span></span><span></span><em>yichengxi.cn/tools/evidence-brief</em></div><picture class="work-preview-media"><source type="image/avif" srcset="assets/og-evidence-brief.avif" width="1440" height="900"><img src="assets/og-evidence-brief.png" alt="循据的真实界面：研究问题、说法清单与人工复核状态，使用公开示例材料。" data-t-alt="fEvidencePreviewAlt" width="1440" height="900" loading="lazy" decoding="async"></picture></figure>
-        <p class="work-caption" data-t="fEvidenceCaption">开源 Web 工具 · 证据溯源与 Markdown 简报导出</p>
+        <p class="work-kicker"><span lang="en">01</span><span data-t="fEvidenceCategory">跨市场投研中台</span></p>
+        <div class="work-title-link"><span class="work-english" lang="en" aria-hidden="true">QuantOS<br><i>Studio.</i></span><h3 data-t="fEvidenceTitle">四市场投研与风控中台</h3></div>
+        <p class="work-description" data-t="fEvidenceDescription">整合 A 股、美股、加密与预测市场的多源行情、情绪周期与风险门禁，构建 11 年无幸存者偏差 PIT 数据仓与 SHA-256 防篡改前瞻账本。</p>
+        <ul class="work-pills" aria-hidden="true"><li data-t="fEvidencePill1">11 年 PIT 数据仓</li><li data-t="fEvidencePill2">OOS / CSCV 检验</li><li data-t="fEvidencePill3">零自动实盘硬锁</li></ul>
+        <div class="work-actions">
+          <a class="quiet-link" href="#research"><span data-t="fEvidenceOpen">查看架构拆解</span><span aria-hidden="true">↓</span></a>
+          <a class="proto-link" href="tools/evidence-brief/"><span data-t="fEvidenceProto">循据核验原型</span><span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="work-preview"><div class="preview-chrome" aria-hidden="true"><span></span><span></span><span></span><em>quantos.local / research-cockpit</em><b class="chrome-badge">PAPER-ONLY</b></div><div class="studio-viz" aria-label="QuantOS Studio 核心工程指标与数据流架构" data-t-aria-label="fEvidencePreviewAlt"><div class="viz-kpis"><div class="viz-kpi"><strong>2.85 ms</strong><span data-t="fVizQ1">聚合延迟 · 323×</span></div><div class="viz-kpi"><strong>505</strong><span data-t="fVizQ2">自动化回归</span></div><div class="viz-kpi"><strong>0</strong><span data-t="fVizQ3">自动实盘下单</span></div></div><div class="viz-pipe" aria-hidden="true"><span>4 Markets</span><i>→</i><span>11Y PIT</span><i>→</i><span>OOS/CSCV</span><i>→</i><span>SHA-256</span></div><div class="viz-foot" aria-hidden="true"><span>A-Share · US · Crypto · Prediction</span><em>Hard-Locked Research</em></div></div></figure>
+        <p class="work-caption" data-t="fEvidenceCaption">个人投研基础设施 · 硬锁零自动实盘，仅作研究与方法论验证</p>
       </article>
       <article class="work-feature task">
-        <p class="work-kicker"><span lang="en">02</span><span data-t="fTaskCategory">多智能体协作</span></p>
-        <div class="work-title-link"><span class="work-english" lang="en" aria-hidden="true">Task<br><i>Brief.</i></span><h3 data-t="fTaskTitle">同舟 · 协作编排器</h3></div>
-        <p class="work-description" data-t="fTaskDescription">面向多 Agent 与人机协同的任务编排与验收协议。以工程化标准定义目标、边界与交付清单，告别“生成即交付”的失控感。</p>
-        <ul class="work-pills" aria-hidden="true"><li data-t="fTaskPill1">分阶段交接</li><li data-t="fTaskPill2">改动自动失效提醒</li><li data-t="fTaskPill3">工作流 JSON 导出</li></ul>
-        <a class="quiet-link" href="tools/task-brief/"><span data-t="fTaskOpen">打开编排器</span><span aria-hidden="true">↗</span></a>
-        <figure class="work-preview"><div class="preview-chrome" aria-hidden="true"><span></span><span></span><span></span><em>yichengxi.cn/tools/task-brief</em></div><picture class="work-preview-media"><source type="image/avif" srcset="assets/og-task-brief.avif" width="1440" height="900"><img src="assets/og-task-brief.png" alt="Task Brief 的真实输出界面：执行任务单与复核任务单，使用合成示例材料。" data-t-alt="fTaskPreviewAlt" width="1440" height="900" loading="lazy" decoding="async"></picture></figure>
-        <p class="work-caption" data-t="fTaskCaption">开源 Web 工具 · 多 Agent 派单与验收流水线</p>
+        <p class="work-kicker"><span lang="en">02</span><span data-t="fTaskCategory">多智能体基础设施</span></p>
+        <div class="work-title-link"><span class="work-english" lang="en" aria-hidden="true">Tongzhou<br><i>Fleet.</i></span><h3 data-t="fTaskTitle">同舟 · 多 Agent 协同引擎</h3></div>
+        <p class="work-description" data-t="fTaskDescription">将多模型分工、依赖队列、异构旗舰模型交叉联审与产物哈希验收连成工程闭环，以确定性门禁取代“生成即交付”。</p>
+        <ul class="work-pills" aria-hidden="true"><li data-t="fTaskPill1">异构交叉联审</li><li data-t="fTaskPill2">依赖队列调度</li><li data-t="fTaskPill3">产物哈希门禁</li></ul>
+        <div class="work-actions">
+          <a class="quiet-link" href="projects/tongzhou/"><span data-t="fTaskOpen">查看架构案例</span><span aria-hidden="true">↗</span></a>
+          <a class="proto-link" href="tools/task-brief/"><span data-t="fTaskProto">在线编排原型</span><span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="work-preview"><div class="preview-chrome" aria-hidden="true"><span></span><span></span><span></span><em>tongzhou / dispatch-workbench</em><b class="chrome-badge">VERIFIED</b></div><div class="studio-viz" aria-label="同舟多 Agent 引擎核心压测指标与协同管线" data-t-aria-label="fTaskPreviewAlt"><div class="viz-kpis"><div class="viz-kpi"><strong>538</strong><span data-t="fVizT1">全量回归通过</span></div><div class="viz-kpi"><strong>42 ms</strong><span data-t="fVizT2">工作台 p95</span></div><div class="viz-kpi"><strong>200/200</strong><span data-t="fVizT3">并发压测</span></div></div><div class="viz-pipe" aria-hidden="true"><span>Task Spec</span><i>→</i><span>Dep Queue</span><i>→</i><span>Cross-Review</span><i>→</i><span>Hash Gate</span></div><div class="viz-foot" aria-hidden="true"><span>Heterogeneous Models · Bounded Retries</span><em>Deterministic Gate</em></div></div></figure>
+        <p class="work-caption" data-t="fTaskCaption">个人 AI 调度工作台 · 公开计划原型，本地执行与回归验收</p>
       </article>
     </div>
   </section>
 
   <section class="more-practice reading-shell" id="practice" aria-labelledby="practice-title"><span class="anchor-alias" id="approach" aria-hidden="true"></span>
-    <div class="work-heading"><h2 id="practice-title" data-t="fPracticeTitle">系统与工程实践</h2><p data-t="fPracticeNote">围绕跨市场投研、多模型调度、视频自动化与知识工程，
-持续迭代的个人基础设施。</p></div>
+    <div class="work-heading"><h2 id="practice-title" data-t="fPracticeTitle">架构拆解与工程实践</h2><p data-t="fPracticeNote">深入了解核心系统的工程边界，
+以及视频硬件加速与知识工程实践。</p></div>
     <div class="practice-list">
-      <details class="practice" id="research" open>
+      <details class="practice" id="research">
         <summary><span class="practice-no" aria-hidden="true">01</span><span class="practice-head"><span class="practice-name" data-t="t22">QuantOS Studio · 跨市场投研中台</span><span class="practice-sub" data-t="fResearchSub">11 年 PIT 数据仓 · 2.85ms 聚合驾驶舱 · 零自动实盘硬锁</span></span><span class="practice-state" data-t="fResearchStatus">505 项回归通过</span><span class="practice-plus" aria-hidden="true">+</span></summary>
-        <div class="practice-body"><span class="anchor-alias" id="project-research" aria-hidden="true"></span><p class="practice-intro" data-t="t23">将 A 股、美股、加密资产与预测市场的多源行情、情绪周期与风险门禁整合进同一套自动化研究架构。</p><div class="case"><div class="case-part" id="research-part-0"><span class="anchor-alias" id="case-research-0" aria-hidden="true"></span><h4 data-t="t25">挑战</h4><p data-t="t26">多市场行情与研报数据分散、噪音高，缺乏统一的时点因果（PIT）防泄漏校验与前瞻审计闭环。</p></div><div class="case-part" id="research-part-1"><span class="anchor-alias" id="case-research-1" aria-hidden="true"></span><h4 data-t="t27">架构设计</h4><p data-t="t28">构建 11 年无幸存者偏差 PIT 数据库与 SHA-256 只追加防篡改前瞻账本，配备严格样本外检验（OOS / CSCV）与深浅双主题研究驾驶舱。</p></div><div class="case-part" id="research-part-2"><span class="anchor-alias" id="case-research-2" aria-hidden="true"></span><h4 data-t="t29">成果与边界</h4><p data-t="t30">聚合驾驶舱延迟由 921ms 优化至 2.85ms（提速 323×），累计 505 项自动化测试通过。系统硬锁零自动实盘下单，仅作个人研究与方法论验证。</p></div></div><a class="quiet-link" href="tools/evidence-brief/" data-t="r3">用循据体验证据核验 ↗</a></div>
+        <div class="practice-body"><span class="anchor-alias" id="project-research" aria-hidden="true"></span><p class="practice-intro" data-t="t23">将 A 股、美股、加密资产与预测市场的多源行情、情绪周期与风险门禁整合进同一套自动化研究架构。</p><div class="case"><div class="case-part" id="research-part-0"><span class="anchor-alias" id="case-research-0" aria-hidden="true"></span><h4 data-t="t25">挑战</h4><p data-t="t26">多市场行情与研报数据分散、噪音高，缺乏统一的时点因果（PIT）防泄漏校验与前瞻审计闭环。</p></div><div class="case-part" id="research-part-1"><span class="anchor-alias" id="case-research-1" aria-hidden="true"></span><h4 data-t="t27">架构设计</h4><p data-t="t28">构建 11 年无幸存者偏差 PIT 数据库与 SHA-256 只追加防篡改前瞻账本，配备严格样本外检验（OOS / CSCV）与深浅双主题研究驾驶舱。</p></div><div class="case-part" id="research-part-2"><span class="anchor-alias" id="case-research-2" aria-hidden="true"></span><h4 data-t="t29">成果与边界</h4><p data-t="t30">聚合驾驶舱延迟由 921ms 优化至 2.85ms（提速 323×），累计 505 项自动化测试通过。系统硬锁零自动实盘下单，仅作个人研究与方法论验证。</p></div></div><a class="quiet-link" href="tools/evidence-brief/" data-t="r3">打开循据核验原型（浏览器试玩） ↗</a></div>
       </details>
 
       <details class="practice" id="collaboration">
@@ -143,7 +149,7 @@
         <div class="practice-body"><span class="anchor-alias" id="project-collaboration" aria-hidden="true"></span><p class="practice-intro" data-t="t45">把多模型分工、依赖队列、交叉审校与自动化验收连成完整工程闭环；公开设计计划，本地执行调度。</p><div class="case"><div class="case-part" id="collaboration-part-0"><span class="anchor-alias" id="case-collaboration-0" aria-hidden="true"></span><h4 data-t="t47">挑战</h4><p data-t="t48">AI 工具越多，越容易把“生成了内容”误认为“完成了交付”，缺乏可追溯的依赖顺序与独立验收门槛。</p></div><div class="case-part" id="collaboration-part-1"><span class="anchor-alias" id="case-collaboration-1" aria-hidden="true"></span><h4 data-t="t49">架构设计</h4><p data-t="t50">定义任务单规范、有限重试边界与异构旗舰模型路由策略，通过真实产物哈希与独立回归测试把关每一步交付。</p></div><div class="case-part" id="collaboration-part-2"><span class="anchor-alias" id="case-collaboration-2" aria-hidden="true"></span><h4 data-t="t51">成果与边界</h4><p data-t="t52">已演进为个人统一 AI 调度工作台，累计 538 项全量回归通过（工作台压测 200/200 成功，p95 约 42ms），并开源浏览器版协作编排器。</p></div></div><a class="quiet-link" href="projects/tongzhou/" data-t="q0">查看同舟架构案例与验收记录 ↗</a></div>
       </details>
 
-      <details class="practice" id="viralcut">
+      <details class="practice" id="viralcut" open>
         <summary><span class="practice-no" aria-hidden="true">03</span><span class="practice-head"><span class="practice-name" data-t="fViralName">ViralCut-OS · 短视频全自动剪辑引擎</span><span class="practice-sub" data-t="fViralSub">Apple Silicon VideoToolbox · 频谱降噪 · 预设驱动剪映草稿</span></span><span class="practice-state" data-t="fViralStatus">硬件加速管线</span><span class="practice-plus" aria-hidden="true">+</span></summary>
         <div class="practice-body"><span class="anchor-alias" id="project-viralcut" aria-hidden="true"></span><p class="practice-intro" data-t="fViralIntro">面向竖屏短视频的本地硬件加速剪辑流水线，把零散素材自动整理为节奏可控、响度统一的 1080P 成片与可编辑草稿。</p><div class="case"><div class="case-part" id="viralcut-part-0"><span class="anchor-alias" id="case-viralcut-0" aria-hidden="true"></span><h4 data-t="t25">挑战</h4><p data-t="fViralProblem">高频短视频创作中，粗剪去气口、人声降噪、响度统一与字幕排版高度重复，手工操作耗时且节奏难保持一致。</p></div><div class="case-part" id="viralcut-part-1"><span class="anchor-alias" id="case-viralcut-1" aria-hidden="true"></span><h4 data-t="t27">架构设计</h4><p data-t="fViralWork">基于 Apple Silicon h264_videotoolbox 打造多核并行渲染与向量化频谱降噪管线，以 JSON 风格预设驱动开箱/Vlog 节奏与剪映工程草稿生成。</p></div><div class="case-part" id="viralcut-part-2"><span class="anchor-alias" id="case-viralcut-2" aria-hidden="true"></span><h4 data-t="t29">成果与边界</h4><p data-t="fViralResult">一键输出 1080P 无字幕母版、带字幕成片与 -16 LUFS 响度锁定母带，同时保留剪映工程二次精修入口；运行于本地 macOS 环境。</p></div></div></div>
       </details>
