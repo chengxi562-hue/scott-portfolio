@@ -77,3 +77,24 @@ main,.masthead,.footer{position:relative;z-index:1}
 /* R13: Reading Progress Hairline & Scroll-Spy Nav Polish */
 .masthead.on-hero::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--blue),var(--apricot));transform:scaleX(var(--scroll-p,0));transform-origin:left;opacity:0;transition:opacity var(--dur-fast) var(--ease-fluid);pointer-events:none}
 .masthead.on-hero.is-scrolled::after{opacity:.85}
+
+/* R14: Academic & Empirical Research Spotlight Band */
+.research-spotlight{padding-bottom:84px}
+.pub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+.pub-card{display:flex;flex-direction:column;gap:10px;padding:26px 26px 22px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 16px rgba(32,38,52,.03),inset 0 1px 0 rgba(255,255,255,.68);transition:transform var(--dur-fast) var(--ease-fluid),border-color var(--dur-fast) var(--ease-fluid)}
+[data-theme=dark] .pub-card{box-shadow:0 8px 24px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.07)}
+@media(hover:hover){.pub-card:hover{transform:translateY(-2px);border-color:rgba(40,78,154,.38)}}
+[data-theme=dark] .pub-card:hover{border-color:rgba(156,186,255,.32)}
+.pub-meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pub-tag{padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;color:var(--blue);background:var(--wash);border:1px solid var(--line)}
+.pub-year{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pub-card h3{font:500 18px/1.5 var(--display);color:var(--ink);margin-top:2px}
+.pub-venue{font:italic 14px/1.4 var(--serif);color:var(--blue);opacity:.88}
+.pub-desc{font-size:13.5px;line-height:1.75;color:var(--muted);text-wrap:pretty}
+.pub-arms{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:8px}
+.pub-arms span{padding:5px 10px;border-radius:8px;font-size:11px;color:var(--ink);background:var(--wash);border:1px solid var(--line)}
+.pub-arms b{color:var(--blue);margin-right:4px;font-weight:600}
+.pub-arms .is-hi{border-color:var(--blue);background:rgba(40,78,154,.08)}
+[data-theme=dark] .pub-arms .is-hi{background:rgba(156,186,255,.12)}
+.pub-doi{margin-top:4px;font-weight:500;color:var(--blue)}
+@media(max-width:860px){.pub-grid{grid-template-columns:1fr;gap:16px}}
