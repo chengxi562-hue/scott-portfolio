@@ -51,3 +51,11 @@ main,.masthead,.footer{position:relative;z-index:1}
 .opening.hero-b .hero-cta.primary::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .55s var(--ease-fluid)}
 @media(hover:hover){.opening.hero-b .hero-cta.primary:hover::after{transform:translateX(120%)}}
 @media(prefers-reduced-motion:reduce){.opening.hero-b *{animation:none!important}}
+
+/* R10: Editorial Proof Bento Index Numerals & Subtle Hover Gradient Wash */
+.proof-grid{counter-reset:proof}
+.proof-card{position:relative;overflow:hidden;counter-increment:proof}
+.proof-card::after{content:'0' counter(proof);position:absolute;top:14px;right:18px;font:italic 22px/1 var(--serif);color:var(--blue);opacity:.26;transition:opacity var(--dur-fast) var(--ease-fluid),transform var(--dur-fast) var(--ease-fluid);pointer-events:none}
+@media(hover:hover){.proof-card:hover::after{opacity:.68;transform:translateY(-2px)}}
+.proof-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--apricot));opacity:0;transition:opacity var(--dur-fast) var(--ease-fluid)}
+@media(hover:hover){.proof-card:hover::before{opacity:.85}}
