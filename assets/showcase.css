@@ -157,3 +157,8 @@ main,.masthead,.footer{position:relative;z-index:1}
 .arm-t{font-style:normal}
 :lang(en) .pub-card h3{font-family:var(--sans);font-size:17px;font-weight:600;line-height:1.45}
 :lang(en) .interests li>span:last-child{display:block;font-size:12.5px;color:var(--muted)}
+
+/* R25: Accessibility Focus Rings, Reduced-Motion & Reduced-Transparency Guards */
+.viz-tabs button:focus-visible,.proto-link:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:999px}
+@media(prefers-reduced-motion:reduce){.viz-panel{animation:none!important}.proof-card:hover,.work-feature:hover,.pub-card:hover,.interests li:hover{transform:none!important}}
+@media(prefers-reduced-transparency:reduce){body::before{display:none}}
