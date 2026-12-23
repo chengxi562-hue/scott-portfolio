@@ -126,3 +126,10 @@ main,.masthead,.footer{position:relative;z-index:1}
 [data-theme=dark] .contact-card{background:radial-gradient(520px 260px at 0% 0%,rgba(156,186,255,.09),transparent 70%),radial-gradient(420px 220px at 100% 100%,rgba(234,184,146,.06),transparent 72%),var(--card)}
 .contact-status{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;margin-bottom:14px;border-radius:999px;background:var(--wash);border:1px solid var(--line);font-size:11px;color:var(--muted)}
 .contact-status i{width:7px;height:7px;border-radius:50%;background:#34a853;box-shadow:0 0 0 3px rgba(52,168,83,.22)}
+
+/* R20: Dark Mode Obsidian Mastery — Specular Hairlines & WCAG Contrast Polish */
+[data-theme=dark]{--muted:#b4bcc9;--line:rgba(255,255,255,.11)}
+[data-theme=dark] .work-feature,[data-theme=dark] .pub-card,[data-theme=dark] .contact-card{border-top-color:rgba(255,255,255,.16)}
+[data-theme=dark] .studio-viz{border-color:rgba(156,186,255,.16)}
+[data-theme=dark] .viz-kpi{border-color:rgba(255,255,255,.09)}
+[data-theme=dark] .preview-chrome{background:rgba(255,255,255,.04);border-color:rgba(156,186,255,.16)}
