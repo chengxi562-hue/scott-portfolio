@@ -59,3 +59,17 @@ main,.masthead,.footer{position:relative;z-index:1}
 @media(hover:hover){.proof-card:hover::after{opacity:.68;transform:translateY(-2px)}}
 .proof-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--apricot));opacity:0;transition:opacity var(--dur-fast) var(--ease-fluid)}
 @media(hover:hover){.proof-card:hover::before{opacity:.85}}
+
+/* R11: Interactive Cockpit Segmented Tabs & Data Panels */
+.viz-tabs{display:inline-flex;align-self:flex-start;gap:3px;padding:3px;border-radius:999px;background:var(--wash);border:1px solid var(--line)}
+.viz-tabs button{min-height:28px;padding:4px 11px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:11px;font-weight:500;transition:background var(--dur-fast) var(--ease-fluid),color var(--dur-fast) var(--ease-fluid),box-shadow var(--dur-fast) var(--ease-fluid)}
+.viz-tabs button[aria-selected=true]{background:var(--card);color:var(--blue);box-shadow:0 1px 4px rgba(24,32,48,.10)}
+[data-theme=dark] .viz-tabs button[aria-selected=true]{background:rgba(156,186,255,.16);color:#fff;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.viz-panel{animation:vizFade .22s var(--ease-fluid)}
+@keyframes vizFade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.viz-grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.viz-grid4>div,.viz-gates>div{display:flex;flex-direction:column;gap:2px;padding:9px 11px;border-radius:9px;background:var(--card);border:1px solid var(--line)}
+[data-theme=dark] .viz-grid4>div,[data-theme=dark] .viz-gates>div{background:rgba(255,255,255,.03)}
+.viz-grid4 b,.viz-gates b{font-size:11.5px;color:var(--blue);font-weight:600}
+.viz-grid4 span,.viz-gates span{font-size:11px;color:var(--muted);line-height:1.4}
+.viz-gates{display:grid;grid-template-columns:1fr;gap:6px}

@@ -541,4 +541,30 @@
   }
   enhance(setupScrollMasthead);
   enhance(setupReveal);
+  function setupVizTabs() {
+    $$('[data-viz-group]').forEach((group) => {
+      const tabs = $$('[role="tab"]', group);
+      const panels = $$('[data-viz-panel]', group);
+      if (!tabs.length) return;
+      const activate = (id) => {
+        tabs.forEach((t) => {
+          const on = t.dataset.vizTab === id;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+        });
+        panels.forEach((p) => { p.hidden = p.dataset.vizPanel !== id; });
+      };
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activate(tab.dataset.vizTab));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          e.preventDefault();
+          const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+          activate(next.dataset.vizTab);
+          next.focus();
+        });
+      });
+    });
+  }
+  enhance(setupVizTabs);
 })();
