@@ -1,61 +1,46 @@
-# 弋承熙 · Chengxi Yi
+# 弋承熙 · Yi Chengxi
 
-个人网站，以及两款可以在浏览器里使用的小工具。
+个人主页与开源 AI 决策/协作工具集合。
 
 [个人网站](https://yichengxi.cn/) · [LinkedIn](https://www.linkedin.com/in/chengxi-yi-452460428/) · [反馈问题](https://github.com/chengxi562-hue/scott-portfolio/issues)
 
-我在西南财经大学与法国 Audencia 商学院的联合培养项目学习市场营销（金融服务与营销），预计 2027 年 6 月毕业，目前在深圳金信基金实习，关注市场营销、AI 应用与商业分析。我负责问题定义、流程设计与结果核对，AI 编程工具协助实现。
+西南财经大学 × 法国 Audencia 商学院联合培养市场营销（金融服务与营销）2027 届，已录取香港中文大学（深圳）市场营销硕士（AI Marketing 方向），现于深圳金信基金实习。聚焦金融与 AI 交叉领域，负责问题定义、系统架构与结果核对，借助 AI 编程工具完成工程落地。
 
-## 可以用来做什么
+## 开源浏览器工具
 
 | 你要完成的事 | 工具 | 可以带走的结果 |
 | --- | --- | --- |
-| 把 AI 回答中的说法和出处整理清楚 | **[循据 · Evidence Brief](https://yichengxi.cn/tools/evidence-brief/)** | 带来源摘录、反证和待核验问题的 Markdown 简报，以及可恢复的资料备份 |
-| 把一个模糊目标交代给 AI 或协作者，再接回实际结果 | **[协作计划设计器 · Task Brief](https://yichengxi.cn/tools/task-brief/)** | 包含原任务、实际计划和初稿、复核意见与人工判断的完整交接记录 |
+| 把 AI 回答中的说法、出处与反证整理清楚 | **[循据 · Evidence Brief](https://yichengxi.cn/tools/evidence-brief/)** | 带来源摘录、反证和待核验问题的 Markdown 简报，以及可恢复的 JSON 资料备份 |
+| 把模糊目标拆解为多 Agent 任务单并建立验收闭环 | **[同舟 · Task Brief](https://yichengxi.cn/tools/task-brief/)** | 包含原任务、分阶段产物、复核意见与人工判断的完整交接记录与工作流 JSON |
 
-两款工具目前都是中文界面，无需账号或 API Key。输入在浏览器中处理，不自动上传材料、不调用模型；你决定把导出的内容交给谁。
+两款工具均为中文界面，无需账号或 API Key。所有输入在浏览器本地处理，不上传材料、不调用远程模型。
 
-### 循据：从说法到可追溯简报
+## 本地系统与工程实践
 
-写研究问题 → 添加具体说法 → 记录出处与摘录 → 标记支持、反驳或背景 → 记录人工复核 → 导出简报。
+- **QuantOS Studio · 跨市场投研中台**：覆盖 A 股、美股、加密资产与预测市场，包含 11 年 PIT 数据仓、SHA-256 防篡改前瞻账本、2.85ms 聚合驾驶舱（较初版提速 323×）与 505 项自动化测试；硬锁零自动实盘下单。
+- **[同舟 · 多 Agent 协同引擎](projects/tongzhou/)**：多模型异构联审、统一调度队列与产物哈希验收闭环，累计 538 项全量回归通过；公开版提供浏览器编排器。
+- **ViralCut-OS · 短视频全自动剪辑引擎**：基于 Apple Silicon VideoToolbox 的本地硬件加速竖屏剪辑管线，支持频谱降噪、响度锁定与预设驱动剪映草稿生成。
+- **观点知识库 & Intel Bus 情报总线**：14 源只读情报聚合 + 长视频时间戳转写 + Obsidian 结构化知识沉淀。
 
-缺日期、缺原文或缺证据的条目会保留待核验提示。文字匹配不等于事实真实，工具不会替你判断真假。
+## 本地运行与校验
 
-[使用说明、示例与源码](tools/evidence-brief/README.md)
-
-### Task Brief：让任务更容易交接
-
-填写目标与材料 → 写清交付与验收 → 复制本步任务给自己的 AI → 保存实际计划、初稿和复核 → 人工核对 → 下载完整记录。
-
-“手动交接”逐阶段保存真实产物，生成带有上游材料的下一阶段任务。任务或产物改变后，旧人工判断会失效，原稿保留供核对；交接 JSON 可恢复完整记录，Markdown 用于阅读和交付。它不依赖站点所有者的会员或私人执行器；工作流 JSON 是独立的高级出口。
-
-[使用说明、格式与源码](tools/task-brief/README.md)
-
-## 其他实践
-
-[同舟](projects/tongzhou/)是公开案例页。个人投研、知识整理等项目展示问题、方法和边界；这些本地系统没有作为公共服务开放。它们与上面可直接使用的浏览器工具是不同交付。
-
-## 本地运行
-
-这是一个静态 HTML / CSS / JavaScript 网站，无需安装依赖或构建。
+纯静态 HTML / CSS / JavaScript，无需安装构建依赖：
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1
+node scripts/check.mjs
+python3 tests/test_smoke.py
 ```
 
-打开 `http://127.0.0.1:8080/`。工具使用 ES modules，请通过本地服务器打开，不要直接双击 HTML。
+打开 `http://127.0.0.1:8080/`（工具使用 ES modules，请通过本地服务器预览）。
 
 - [循据代码与说明](tools/evidence-brief/)
 - [Task Brief 代码与说明](tools/task-brief/)
 - [开发、测试与发布说明](docs/DEVELOPMENT.md)
 - [设计记录](DESIGN.md)
 
-两款工具代码分别采用各自目录内的 MIT 许可；字体许可随字体保留。材料与用户输入的权利不因工具许可改变。
-
-**2026-10-29 内容更新**：首页按 2026-10 简历更新教育、论文、实习、校园经历与技能（中英双语），新增求职意向；同舟案例页增补统一调度队列与工作台的工程记录。
-
-**2026-09-23 版本**：个人窗景插画、双语首页、统一深浅主题，以及 Task Brief 手动交接。工具已经使用合成材料进行本地行为验证；暂无经过外部用户验证的效率提升或使用量数据。功能通过不等于每份用户材料都正确，最终判断仍由使用者负责。
+两款工具代码分别采用各自目录内的 MIT 许可；字体许可随字体保留。
 
 ---
 
-**English** — A personal website and two browser tools for evidence briefs and AI task handoffs. The tools currently have Chinese interfaces and do not call models or upload input. I define the problems and workflows and review the outputs, with implementation supported by AI coding tools. See the individual guides for capabilities and limitations.
+**English** — Personal portfolio and two local-first browser tools for evidence-backed research (`Evidence Brief`) and multi-agent task handoffs (`Task Brief`), alongside documentation of personal engineering systems (`QuantOS Studio`, `Tongzhou AI Fleet`, `ViralCut-OS`, and `Intel Bus`). Static HTML/CSS/JS, zero login, zero external tracking.

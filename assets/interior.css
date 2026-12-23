@@ -36,15 +36,15 @@
   color-scheme:light;
 }
 html[data-theme="dark"]{
-  --paper:#171d28;
+  --paper:#101520;
   --ink:#f2ecdf;
-  --blue:#a9c1ff;
+  --blue:#9cbaff;
   --muted:#b7b6b1;
   --surface-muted:#b7b6b1;
   --line:#3c4657;
   --control-line:#778398;
-  --card:#202837;
-  --wash:#293344;
+  --card:#171f2e;
+  --wash:#202a3d;
   --blue-wash:#25344f;
   --apricot-wash:#3c3029;
   --warn:#efbc93;
@@ -184,6 +184,12 @@ html.theme-transitioning *,html.theme-transitioning *::before,html.theme-transit
 .not-found>p:not(.eyebrow){color:var(--muted);max-width:32em}
 .not-found .hero-actions{margin-top:14px}
 @media(prefers-color-scheme:dark){html.error-page{
-  --paper:#171d28;--ink:#f2ecdf;--blue:#a9c1ff;--muted:#b7b6b1;--line:#3c4657;
-  --card:#202837;--wash:#293344;--button-ink:#171d28;color-scheme:dark;
+  --paper:#101520;--ink:#f2ecdf;--blue:#9cbaff;--muted:#b7b6b1;--line:#3c4657;
+  --card:#171f2e;--wash:#202a3d;--button-ink:#171d28;color-scheme:dark;
 }}
+
+/* R3 interior sync */
+.flow-card{border-radius:16px;box-shadow:0 2px 10px rgba(32,38,52,.03)}
+.btn{border-radius:999px;padding:11px 22px}
+.theme-toggle{border-radius:999px}
+.quote{border-radius:0 12px 12px 0}

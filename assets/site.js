@@ -495,5 +495,27 @@
     sync();
   }
   enhance(setupCopy);
+  function setupReveal() {
+    if (reducedMotion() || !('IntersectionObserver' in window)) return;
+    const targets = $$('.proof-card, .work-feature, .practice, .interests li, .contact-card');
+    if (!targets.length) return;
+    const vh = window.innerHeight || 900;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.06 });
+    targets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top > vh * 0.96) {
+        el.classList.add('reveal-ready');
+        io.observe(el);
+      }
+    });
+  }
   enhance(setupScrollMasthead);
+  enhance(setupReveal);
 })();
