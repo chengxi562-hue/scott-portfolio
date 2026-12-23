@@ -193,3 +193,10 @@ html.theme-transitioning *,html.theme-transitioning *::before,html.theme-transit
 .btn{border-radius:999px;padding:11px 22px}
 .theme-toggle{border-radius:999px}
 .quote{border-radius:0 12px 12px 0}
+
+/* R24: Unify Interior Page Dark Mode Elevation & Tactile Pill Craft with Homepage */
+[data-theme=dark]{--paper:#101520;--ink:#f3ede1;--blue:#9cbaff;--muted:#b4bcc9;--line:rgba(255,255,255,.11);--card:#171f2e;--wash:#202a3d;--apricot:#eab892}
+.top-bar{backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px)}
+@media(prefers-reduced-transparency:reduce){.top-bar{backdrop-filter:none;-webkit-backdrop-filter:none}}
+.card,.panel,.metric,.callout{border-radius:16px}
+[data-theme=dark] .card,[data-theme=dark] .panel,[data-theme=dark] .metric{border-top-color:rgba(255,255,255,.14)}
