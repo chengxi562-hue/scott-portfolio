@@ -38,3 +38,16 @@ main,.masthead,.footer{position:relative;z-index:1}
   .viz-pipe{font-size:10px;padding:8px 8px}
   .viz-foot{flex-direction:column;align-items:flex-start;gap:4px}
 }
+
+/* R9: Hero Staggered Entrance Choreography & Primary CTA Specular Sheen */
+@keyframes heroRise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.opening.hero-b .small-intro{animation:heroRise .52s var(--ease-fluid) both}
+.opening.hero-b h1{animation:heroRise .62s var(--ease-fluid) .06s both}
+.opening.hero-b .hello-en{animation:heroRise .62s var(--ease-fluid) .12s both}
+.opening.hero-b .hero-tags{animation:heroRise .64s var(--ease-fluid) .18s both}
+.opening.hero-b .hero-actions{animation:heroRise .64s var(--ease-fluid) .24s both}
+.opening.hero-b .hero-proof{animation:heroRise .68s var(--ease-fluid) .30s both}
+.opening.hero-b .hero-cta.primary{position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(10,18,38,.28)}
+.opening.hero-b .hero-cta.primary::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .55s var(--ease-fluid)}
+@media(hover:hover){.opening.hero-b .hero-cta.primary:hover::after{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.opening.hero-b *{animation:none!important}}
