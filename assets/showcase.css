@@ -106,3 +106,11 @@ main,.masthead,.footer{position:relative;z-index:1}
 .sys-pipe b{color:var(--blue);border-color:rgba(40,78,154,.32)}
 [data-theme=dark] .sys-pipe b{border-color:rgba(156,186,255,.32)}
 .sys-pipe i{font-style:normal;color:var(--blue);opacity:.72}
+
+/* R17: Refined Career Timeline Rail & Current-Role Status Dot */
+.timeline li{position:relative;padding-left:24px;border-left:1.5px solid var(--line)}
+.timeline li::before{content:'';position:absolute;left:-5px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--card);border:2px solid var(--blue)}
+.timeline li:first-child::before{background:var(--apricot);border-color:var(--blue);box-shadow:0 0 0 4px rgba(40,78,154,.14)}
+[data-theme=dark] .timeline li:first-child::before{box-shadow:0 0 0 4px rgba(156,186,255,.18)}
+.timeline time{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--wash);color:var(--blue);font-weight:500;font-variant-numeric:tabular-nums}
+.timeline h3{font-weight:500;color:var(--ink);margin-top:8px}
