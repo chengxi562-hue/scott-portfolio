@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const $ = (selector, context = document) => context.querySelector(selector);
   const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
-  const projectIds = new Set(['research', 'knowledge', 'collaboration']);
+  const projectIds = new Set(['research', 'knowledge', 'collaboration', 'viralcut']);
   const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
   const reducedMotion = () => !!motionQuery.matches;
   const FLUID_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
@@ -323,9 +323,9 @@
     if (fragment === 'tools' || fragment === 'tool-start') return { id: 'work' };
     if (fragment === 'approach') return { id: 'practice' };
     if (/^(?:(?:project-)?xuanshu|case-xuanshu-[012]|xuanshu-part-[012])$/.test(fragment)) return { id: 'practice' };
-    const project = fragment.match(/^(?:project-)?(research|knowledge|collaboration)$/);
+    const project = fragment.match(/^(?:project-)?(research|knowledge|collaboration|viralcut)$/);
     if (project) return { id: project[1], project: project[1] };
-    const part = fragment.match(/^(?:case-(research|knowledge|collaboration)-([012])|(research|knowledge|collaboration)-part-([012]))$/);
+    const part = fragment.match(/^(?:case-(research|knowledge|collaboration|viralcut)-([012])|(research|knowledge|collaboration|viralcut)-part-([012]))$/);
     if (part) {
       const name = part[1] || part[3];
       return { id: name + '-part-' + (part[2] || part[4]), project: name };

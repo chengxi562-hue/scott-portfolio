@@ -166,3 +166,32 @@ html.theme-transitioning *,html.theme-transitioning *::before,html.theme-transit
   .work-feature .work-preview{margin-top:8px}
   .work-feature .work-caption{margin-top:8px}
 }
+
+/* R1: Proof Bento, Work Capability Pills, Browser Chrome, 4-System Subtitles & Contact Card */
+.proof-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
+.proof-card{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:transform var(--dur-fast) var(--ease-fluid),border-color var(--dur-fast) var(--ease-fluid),box-shadow var(--dur-fast) var(--ease-fluid)}
+.proof-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:600}
+.proof-value{font-size:16px;line-height:1.4;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.proof-desc{font-size:13px;line-height:1.65;color:var(--muted)}
+.work-pills{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:14px 0 6px;padding:0}
+.work-pills li{padding:3px 10px;border-radius:999px;font-size:11px;line-height:1.5;color:var(--blue);background:var(--wash);border:1px solid var(--line)}
+.preview-chrome{display:flex;align-items:center;gap:6px;padding:9px 13px;background:var(--wash);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;font-size:11px;color:var(--muted)}
+.preview-chrome span{width:8px;height:8px;border-radius:50%;background:var(--line);flex-shrink:0}
+.preview-chrome em{font-style:normal;margin-left:8px;font-size:11px;letter-spacing:.01em;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work-preview-media{border-radius:0 0 14px 14px}
+.practice-head{display:flex;flex-direction:column;gap:4px;min-width:0}
+.practice-sub{font-size:12px;line-height:1.55;color:var(--muted);font-variant-numeric:tabular-nums}
+.practice-state{padding:4px 11px;border-radius:999px;background:var(--wash);border:1px solid var(--line);font-size:11px;color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums}
+.interests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.interests li{padding:18px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line);gap:6px}
+.interests li strong{font-size:17px;line-height:1.35;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.contact-card{display:flex;justify-content:space-between;align-items:center;gap:48px;width:100%;padding:42px 44px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.contact{padding-block:24px 80px}
+@media(max-width:760px){
+  .proof-grid{grid-template-columns:1fr;gap:12px}
+  .interests{grid-template-columns:1fr;gap:12px}
+  .contact-card{flex-direction:column;align-items:flex-start;gap:24px;padding:28px 24px}
+}
+@media(max-width:640px){
+  .practice-state{justify-self:start}
+}
