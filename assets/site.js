@@ -478,5 +478,22 @@
   });
   enhance(setupDisclosures);
   enhance(setupRouting);
+  function setupScrollMasthead() {
+    const header = $('.masthead.on-hero');
+    const hero = $('.opening.hero-b');
+    if (!header || !hero) return;
+    let ticking = false;
+    function sync() {
+      ticking = false;
+      const threshold = Math.max(120, hero.offsetHeight - 110);
+      header.classList.toggle('is-scrolled', window.scrollY > threshold);
+    }
+    addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(sync); }
+    }, { passive: true });
+    addEventListener('resize', sync, { passive: true });
+    sync();
+  }
   enhance(setupCopy);
+  enhance(setupScrollMasthead);
 })();
