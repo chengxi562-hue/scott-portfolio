@@ -162,3 +162,13 @@ main,.masthead,.footer{position:relative;z-index:1}
 .viz-tabs button:focus-visible,.proto-link:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:999px}
 @media(prefers-reduced-motion:reduce){.viz-panel{animation:none!important}.proof-card:hover,.work-feature:hover,.pub-card:hover,.interests li:hover{transform:none!important}}
 @media(prefers-reduced-transparency:reduce){body::before{display:none}}
+
+/* R26: Editorial Restraint & Vertical Rhythm Calibration */
+body::before{opacity:.018}
+[data-theme=dark] body::before{opacity:.028}
+.selected-work{padding-bottom:96px}
+.more-practice{padding-bottom:76px}
+.research-spotlight{padding-bottom:76px}
+.life{padding:44px 0 64px}
+.contact{padding-block:12px 76px}
+@media(max-width:760px){.selected-work{padding-bottom:68px}.more-practice,.research-spotlight{padding-bottom:56px}.life{padding:32px 0 48px}}
