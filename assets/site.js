@@ -567,4 +567,29 @@
     });
   }
   enhance(setupVizTabs);
+  function setupScrollSpy() {
+    const links = $$('#site-nav a[href^="#"]');
+    const sections = links.map((a) => ({ a, el: document.getElementById(a.getAttribute('href').slice(1)) })).filter((x) => x.el);
+    let ticking = false;
+    const sync = () => {
+      ticking = false;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const p = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      root.style.setProperty('--scroll-p', p.toFixed(4));
+      if (!sections.length) return;
+      const probe = window.scrollY + Math.min(260, window.innerHeight * 0.32);
+      let active = null;
+      sections.forEach((s) => { if (s.el.offsetTop <= probe) active = s; });
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) active = sections[sections.length - 1];
+      sections.forEach((s) => {
+        if (s === active && window.scrollY > 180) s.a.setAttribute('aria-current', 'true');
+        else s.a.removeAttribute('aria-current');
+      });
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll, { passive: true });
+    sync();
+  }
+  enhance(setupScrollSpy);
 })();

@@ -73,3 +73,7 @@ main,.masthead,.footer{position:relative;z-index:1}
 .viz-grid4 b,.viz-gates b{font-size:11.5px;color:var(--blue);font-weight:600}
 .viz-grid4 span,.viz-gates span{font-size:11px;color:var(--muted);line-height:1.4}
 .viz-gates{display:grid;grid-template-columns:1fr;gap:6px}
+
+/* R13: Reading Progress Hairline & Scroll-Spy Nav Polish */
+.masthead.on-hero::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--blue),var(--apricot));transform:scaleX(var(--scroll-p,0));transform-origin:left;opacity:0;transition:opacity var(--dur-fast) var(--ease-fluid);pointer-events:none}
+.masthead.on-hero.is-scrolled::after{opacity:.85}
